@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101116">
+<title>Ayi's iPhone — 2 months with Amay</title>
+<style>
+:root{--bg:#0d0e13;--panel:#191b23;--line:#30333e;--muted:#a7a9b4;--white:#f6f6f8;--pink:#f1a9c6;--blue:#3d8cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 10%,#34313e,#111218 48%,#08090d);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--white);min-height:100vh;display:grid;place-items:center;padding:20px}
+.phone{width:min(402px,100%);height:min(850px,calc(100vh - 20px));min-height:650px;border:7px solid #51525a;border-radius:48px;background:#101116;box-shadow:0 25px 80px #000b,inset 0 0 0 1px #777;overflow:hidden;position:relative}
+.screen{height:100%;position:relative;background:linear-gradient(155deg,#272532,#11131b 58%,#241c29);overflow:hidden;border-radius:40px}
+.status{height:38px;padding:11px 25px 0;display:flex;justify-content:space-between;font-size:12px;font-weight:700;position:relative;z-index:8}
+.wallpaper{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 22%,#b57c9a55,transparent 38%),radial-gradient(ellipse at 75% 70%,#6276a555,transparent 40%),linear-gradient(145deg,#302b39,#121621 60%,#34232e)}
+.lock{position:absolute;inset:34px 0 0;display:flex;flex-direction:column;align-items:center;padding:50px 24px 24px;text-align:center;z-index:3}
+.date{font-size:15px;color:#e6dce6}.clock{font-size:72px;font-weight:200;letter-spacing:-4px;margin:4px 0 20px}.lock h1{font-size:22px;margin:0 0 7px}.lock p{color:#d0c8d3;font-size:13px;margin:0 0 28px}
+.pass{width:100%;max-width:250px;background:#ffffff12;border:1px solid #ffffff30;border-radius:16px;padding:13px;color:white;text-align:center;font-size:19px;letter-spacing:8px;outline:none}
+.hint{font-size:11px!important;color:#c9c1cb!important;margin:10px 0 15px!important}.unlock{border:0;background:#f1a9c6;color:#251722;padding:11px 25px;border-radius:20px;font-weight:700;cursor:pointer}
+.home{display:none;position:absolute;inset:38px 0 0;padding:20px 19px 18px;z-index:2;background:linear-gradient(155deg,#252333dd,#11131beF 65%,#34232edd)}
+.welcome{font-size:13px;color:#d8d3df;margin:2px 2px 20px}.welcome strong{display:block;font-size:24px;color:white;margin-top:4px}
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}.widget{background:#ffffff16;border:1px solid #ffffff20;border-radius:18px;padding:13px;min-height:90px}.widget small{color:#d5cbd6}.widget b{display:block;font-size:16px;margin-top:9px}.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 12px}.app{border:0;background:none;color:white;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;cursor:pointer}.appicon{width:55px;height:55px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,#454653,#20222c);box-shadow:0 6px 15px #0005}.app:nth-child(1) .appicon{background:linear-gradient(145deg,#52d69a,#15845b)}.app:nth-child(2) .appicon{background:linear-gradient(145deg,#75baff,#2875d5)}.app:nth-child(3) .appicon{background:linear-gradient(145deg,#f4f4f4,#b6bac5);color:#25252a}.app:nth-child(4) .appicon{background:linear-gradient(145deg,#e9a6c2,#ad5d8a)}.dock{position:absolute;bottom:17px;left:18px;right:18px;padding:12px;background:#ffffff1c;border:1px solid #ffffff25;border-radius:25px;display:flex;justify-content:space-around}
+.panel{display:none;position:absolute;inset:38px 0 0;background:#11131b;z-index:5;padding:17px 16px 24px;overflow:auto}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.panelhead h2{font-size:20px;margin:0}.back{background:#ffffff18;color:white;border:1px solid #ffffff25;border-radius:20px;padding:7px 12px;cursor:pointer}.sub{color:var(--muted);font-size:12px;margin-top:-10px;margin-bottom:15px}
+.note{white-space:pre-wrap;line-height:1.65;background:#1b1d26;border:1px solid #343744;border-radius:17px;padding:17px;font-size:14px}
+.chat{display:flex;flex-direction:column;gap:10px}.bubble{max-width:84%;padding:11px 13px;border-radius:17px;font-size:13px;line-height:1.45}.in{align-self:flex-start;background:#30333d;border-bottom-left-radius:5px}.out{align-self:flex-end;background:#2879d5;border-bottom-right-radius:5px}.time{font-size:9px;color:#d4d7df;display:block;text-align:right;margin-top:4px}
+.chatbar{display:flex;gap:7px;margin-top:14px}.chatbar input{min-width:0;flex:1;border-radius:20px;border:1px solid #414552;background:#20232c;color:white;padding:10px}.chatbar button,.action{border:0;border-radius:18px;background:#f1a9c6;color:#241721;padding:10px 13px;font-weight:700;cursor:pointer}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tile{aspect-ratio:1;border-radius:12px;background:linear-gradient(145deg,#4a4051,#202b3d);overflow:hidden;position:relative;display:grid;place-items:center;color:#eee;font-size:12px;text-align:center;padding:5px}.tile img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.tile span{position:relative;text-shadow:0 1px 4px #000}
+.camera{width:100%;border-radius:16px;background:#050609;aspect-ratio:3/4;object-fit:cover}.camera-controls{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.camera-controls button{background:#f1a9c6;border:0;border-radius:18px;padding:10px 12px;font-weight:700}
+.upload{margin:12px 0 15px;color:#d8d8e0;font-size:12px}.upload input{max-width:100%;margin-top:7px}
+.toast{position:absolute;bottom:25px;left:20px;right:20px;background:#f1a9c6;color:#241721;border-radius:15px;padding:12px;text-align:center;font-size:12px;display:none;z-index:20}
+@media(max-height:700px){.lock{padding-top:30px}.clock{font-size:60px;margin-bottom:10px}.home{padding-top:12px}.apps{gap:13px 10px}.appicon{width:48px;height:48px}}
+
+.notif{display:flex;align-items:flex-start;gap:10px;background:#ffffffdf;color:#171820;border-radius:17px;padding:11px 12px;margin:0 0 9px;box-shadow:0 8px 22px #0003;cursor:pointer}
+.notif .nicon{width:34px;height:34px;border-radius:10px;background:#35b86b;color:white;display:grid;place-items:center;font-size:18px;flex:none}
+.notif strong{font-size:12px}.notif small{display:block;color:#555;font-size:10px;margin-top:3px}.notif p{font-size:11px;margin:4px 0 0;color:#333}
+.homebar{display:flex;justify-content:space-between;align-items:center;margin:3px 2px 13px;color:#ddd;font-size:12px}
+.callrow{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #2b2e38}
+.callavatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#d9a9c0,#725b83);font-size:18px}
+.callmeta{flex:1}.callmeta b{font-size:14px}.callmeta small{display:block;color:#a8abb7;font-size:11px;margin-top:4px}
+.calltype{font-size:11px;color:#a8abb7}.calltype.missed{color:#ff7777}
+.hidden-lock{background:#1b1d26;border:1px solid #343744;border-radius:18px;padding:22px;text-align:center;margin-top:20px}
+.hidden-lock input{background:#10131b;border:1px solid #454958;color:white;border-radius:12px;padding:12px;text-align:center;letter-spacing:5px;width:100%;margin:12px 0}
+.album-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.album-card{border-radius:14px;overflow:hidden;aspect-ratio:1;background:linear-gradient(145deg,#554253,#202738);display:grid;place-items:center;text-align:center;font-size:12px;color:#fff}
+.timestamp{text-align:center;color:#9296a3;font-size:10px;margin:7px 0 2px}
+.chatday{text-align:center;color:#aeb2bd;font-size:10px;margin:12px 0 4px}
+.ios-toast{position:absolute;top:43px;left:13px;right:13px;z-index:30;background:#f4f4f6ed;color:#171820;border-radius:17px;padding:12px;box-shadow:0 8px 25px #0005;display:none}
+.ios-toast b{font-size:12px}.ios-toast span{font-size:11px;display:block;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="phone">
+ <div class="screen">
+  <div class="wallpaper"></div>
+  <div class="status"><span>9:41</span><span>●●●  ▰</span></div>
+  <div class="ios-toast" id="iosToast"><b>Messages · now</b><span>ayi: happy 2 months, my love ♡</span></div>
+  <section class="lock" id="lock">
+   <div class="date">Saturday, December 12</div><div class="clock" id="clock">09:41</div>
+   <h1>ayi's phone ♡</h1><p>there's something waiting for you, my bini.</p>
+   <input class="pass" id="pass" type="password" inputmode="numeric" maxlength="6" placeholder="••••••">
+   <p class="hint">hint: our special date ♡</p>
+   <button class="unlock" onclick="unlock()">unlock iPhone</button>
+  </section>
+  <main class="home" id="home">
+   <div class="homebar"><span>Saturday, December 12</span><span>◉ 100%</span></div>
+   <div class="welcome">Good evening<strong>Amay’s iPhone ♡</strong></div>
+   <div class="notif" onclick="openPanel('im')"><div class="nicon">💬</div><div><strong>Messages · Ayi</strong><small>now</small><p>happy 2 months, my love. i love you ♡</p></div></div>
+   <div class="widgets"><div class="widget"><small>for my favorite person</small><b>2 months with you</b></div><div class="widget"><small>little reminder</small><b>you are loved.</b></div></div>
+   <div class="apps">
+    <button class="app" onclick="openPanel('wa')"><span class="appicon">☎</span>WhatsApp</button>
+    <button class="app" onclick="openPanel('im')"><span class="appicon">💬</span>iMessage</button>
+    <button class="app" onclick="openPanel('photos')"><span class="appicon">🌈</span>Photos</button>
+    <button class="app" onclick="openPanel('notes')"><span class="appicon">📝</span>Notes</button>
+    <button class="app" onclick="openPanel('camera')"><span class="appicon">📷</span>Camera</button>
+    <button class="app" onclick="openPanel('about')"><span class="appicon">♡</span>About us</button>
+    <button class="app" onclick="openPanel('calls')"><span class="appicon">📞</span>Phone</button>
+    <button class="app" onclick="openPanel('hidden')"><span class="appicon">🔒</span>Hidden</button>
+   </div>
+   <div class="dock"><span>☎</span><span>💬</span><span>📷</span><span>🎵</span></div>
+  </main>
+  <section class="panel" id="wa">
+   <div class="panelhead"><button class="back" onclick="closePanel()">‹ Home</button><h2>WhatsApp</h2><span>⋯</span></div><div class="sub">Ayi ♡ Amay · online</div>
+   <div class="chat" id="waChat">
+    <div class="timestamp">Today 8:41 PM</div><div class="bubble in">sayang, udah buka hp aku belum? 🤍<span class="time">8:41 PM</span></div><div class="bubble out">lagi aku buka, emang ada apa nih?<span class="time">8:42 PM · Delivered</span></div><div class="bubble in">cuma mau bilang makasih udah jadi rumah paling nyaman buat aku.<span class="time">8:43 PM</span></div><div class="bubble out">dua bulan ini rasanya banyak banget hal kecil yang jadi spesial karena ada kamu.<span class="time">8:44 PM · Delivered</span></div><div class="bubble in">happy 2 months, my husband. i love you, Amay. ♡<span class="time">8:45 PM</span></div>
+   </div>
+   <div class="chatbar"><input id="waInput" placeholder="Message"><button onclick="sendMsg('wa')">Send</button></div>
+  </section>
+  <section class="panel" id="im">
+   <div class="panelhead"><button class="back" onclick="closePanel()">‹ Home</button><h2>iMessage</h2><span>♡</span></div><div class="sub">Ayi (my bini) · iMessage</div>
+   <div class="chat" id="imChat">
+    <div class="timestamp">Today 12:01 AM</div><div class="bubble in">amayyyy<span class="time">12:01 AM</span></div><div class="bubble out">iya, bini aku yang paling cantik?<span class="time">12:01 AM · Delivered</span></div><div class="bubble in">happy anniversary 2 bulan, sayangkuuu 🥺<span class="time">12:02 AM</span></div><div class="bubble out">dua bulan mungkin masih sebentar, tapi aku bersyukur banget bisa sampai di titik ini sama kamu.<span class="time">12:03 AM · Delivered</span></div><div class="bubble out">makasih udah milih aku, udah bertahan, dan selalu bikin hari-hari aku punya alasan buat senyum.<span class="time">12:03 AM · Delivered</span></div><div class="bubble in">aku juga bahagia banget punya kamu. jangan bosen sama aku ya?<span class="time">12:04 AM</span></div><div class="bubble out">nggak akan. masih banyak hari yang mau aku habisin sama kamu. i love you, ayi. always. ♡<span class="time">12:05 AM · Delivered</span></div>
+   </div>
+   <div class="chatbar"><input id="imInput" placeholder="iMessage"><button onclick="sendMsg('im')">Send</button></div>
+  </section>
+  <section class="panel" id="notes">
+   <div class="panelhead"><button class="back" onclick="closePanel()">‹ Home</button><h2>Notes</h2><span>•••</span></div>
+   <div class="sub">Pinned · anniversary letter</div>
+   <div class="note">♡  TWO MONTHS WITH AYI  ♡
+
+to my bini, Ayi,
+
+happy anniversary yang ke-2 bulan, sayangku.
+
+terima kasih karena sudah hadir dan jadi bagian paling menyenangkan dari hari-hari Amay. dua bulan ini mungkin belum sepanjang perjalanan yang masih ingin kita punya, tapi setiap momennya berarti banget buat aku.
+
+aku suka cara kita saling mencari, saling cerita, saling mengusahakan, bahkan lewat hal-hal sederhana. semoga kita selalu punya ruang untuk belajar memahami satu sama lain, tetap memilih satu sama lain, dan nggak lupa kalau kita ada di pihak yang sama.
+
+kalau nanti ada hari yang berat, semoga kita tetap mau duduk berdua dan menyelesaikannya pelan-pelan. aku nggak minta semuanya selalu sempurna. aku cuma mau kita terus sama-sama.
+
+thank you for being my favorite person, my comfort, and my home.
+
+with all my love,
+Amay — your husband ♡</div>
+  </section>
+  <section class="panel" id="photos">
+   <div class="panelhead"><button class="back" onclick="closePanel()">‹ Home</button><h2>Photos</h2><span>♡</span></div>
+   <div class="sub">Our little memories · add your own photos below</div>
+   <div class="gallery" id="gallery">
+    <div class="tile"><span>Sunghoon<br>♡ Ayi</span></div><div class="tile"><span>Sunghoon<br>my bini</span></div><div class="tile"><span>little one<br>♡</span></div><div class="tile"><span>our baby<br>♡</span></div><div class="tile"><span>Amay<br>♡</span></div><div class="tile"><span>us, always<br>♡</span></div>
+   </div>
+   <div class="upload">Add photos of Sunghoon, Ayi, the babies, and Amay to make this gallery yours.<br><input type="file" id="photoUpload" accept="image/*" multiple onchange="addPhotos(event)"></div>
+  </section>
+  <section class="panel" id="camera">
+   <div class="panelhead"><button class="back" onclick="stopCamera();closePanel()">‹ Home</button><h2>Camera</h2><span>◉</span></div>
+   <div class="sub">camera preview · photos are not saved automatically</div>
+   <video class="camera" id="video" autoplay playsinline muted></video>
+   <div class="camera-controls"><button onclick="startCamera()">Open camera</button><button onclick="stopCamera()">Turn off</button></div>
+   <p class="sub" style="margin-top:12px">Your browser will ask permission to use the camera. This preview does not take or save pictures.</p>
+  </section>
+  <section class="panel" id="about">
+   <div class="panelhead"><button class="back" onclick="closePanel()">‹ Home</button><h2>About us</h2><span>♡</span></div>
+   <div class="note">AYI × AMAY
+
+two months down, forever to go.
+
+A little world made for my bini. Thank you for being here, Ayi. I hope you feel loved in every little detail of this page.
+
+— your Amay ♡</div>
+  </section>
+
+  <section class="panel" id="calls">
+   <div class="panelhead"><button class="back" onclick="closePanel()">‹ Home</button><h2>Phone</h2><span>⋯</span></div>
+   <div class="sub">Recents · all calls</div>
+   <div class="callrow"><div class="callavatar">A♡</div><div class="callmeta"><b>Ayi ♡</b><small>Outgoing FaceTime Audio</small></div><div class="calltype">Today, 8:16 PM<br>12 min</div></div>
+   <div class="callrow"><div class="callavatar">A♡</div><div class="callmeta"><b>Ayi ♡</b><small>Incoming call</small></div><div class="calltype">Today, 6:42 PM<br>4 min</div></div>
+   <div class="callrow"><div class="callavatar">A♡</div><div class="callmeta"><b>Ayi ♡</b><small>Missed FaceTime Audio</small></div><div class="calltype missed">Yesterday<br>Missed</div></div>
+   <div class="callrow"><div class="callavatar">A♡</div><div class="callmeta"><b>Ayi ♡</b><small>Outgoing call</small></div><div class="calltype">Yesterday<br>26 min</div></div>
+   <p class="sub" style="margin-top:18px">Call history is part of this anniversary phone simulation.</p>
+  </section>
+  <section class="panel" id="hidden">
+   <div class="panelhead"><button class="back" onclick="closePanel()">‹ Home</button><h2>Hidden Album</h2><span>🔒</span></div>
+   <div class="sub">Only for Amay & Ayi · private memories</div>
+   <div id="hiddenGate" class="hidden-lock"><div style="font-size:38px">🔐</div><h3>Hidden Album</h3><p class="sub">Some memories are too special to leave in plain sight.</p><input id="hiddenPass" type="password" inputmode="numeric" maxlength="6" placeholder="Enter passcode"><button class="action" onclick="unlockHidden()">Open album</button></div>
+   <div id="hiddenContent" style="display:none"><div class="album-grid"><div class="album-card">♡<br>our favorite person</div><div class="album-card">✦<br>little family</div><div class="album-card">☾<br>late night talks</div><div class="album-card">∞<br>more memories soon</div></div><div class="upload">Add private photos here too.<br><input type="file" accept="image/*" multiple onchange="addHiddenPhotos(event)"></div></div>
+  </section>
+  <div class="toast" id="toast"></div>
+ </div>
+</div>
+<script>
+const panels=['wa','im','notes','photos','camera','about','calls','hidden'];
+function unlock(){if(document.getElementById('pass').value==='261026'){document.getElementById('lock').style.display='none';document.getElementById('home').style.display='block';setTimeout(()=>{let n=document.getElementById('iosToast');n.style.display='block';setTimeout(()=>n.style.display='none',3500)},900)}else{toast('Wrong passcode, sayang. Try again ♡')}}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function openPanel(id){document.getElementById('home').style.display='none';panels.forEach(p=>document.getElementById(p).style.display=p===id?'block':'none')}
+function closePanel(){panels.forEach(p=>document.getElementById(p).style.display='none');document.getElementById('home').style.display='block'}
+function unlockHidden(){if(document.getElementById('hiddenPass').value==='261026'){document.getElementById('hiddenGate').style.display='none';document.getElementById('hiddenContent').style.display='block'}else{toast('Not quite, sayang. Try again ♡')}}
+function addHiddenPhotos(e){[...e.target.files].forEach(file=>{let tile=document.createElement('div');tile.className='album-card';let img=document.createElement('img');img.src=URL.createObjectURL(file);img.style.width='100%';img.style.height='100%';img.style.objectFit='cover';tile.textContent='';tile.appendChild(img);document.querySelector('.album-grid').prepend(tile)});toast('Private memories added ♡')}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
+function sendMsg(type){let input=document.getElementById(type+'Input'),v=input.value.trim();if(!v)return;let b=document.createElement('div');b.className='bubble out';b.textContent=v;document.getElementById(type+'Chat').appendChild(b);input.value='';b.scrollIntoView({behavior:'smooth',block:'end'})}
+document.querySelectorAll('.chatbar input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg(i.id.startsWith('wa')?'wa':'im')}));
+function addPhotos(e){[...e.target.files].forEach(file=>{let url=URL.createObjectURL(file),tile=document.createElement('div');tile.className='tile';let img=document.createElement('img');img.src=url;tile.appendChild(img);document.getElementById('gallery').prepend(tile)});toast('Photos added to this session ♡')}
+let stream=null;async function startCamera(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});document.getElementById('video').srcObject=stream}catch(e){toast('Camera permission unavailable. Please allow camera access in your browser.')}}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}document.getElementById('video').srcObject=null}
+</script>
+</body></html>
