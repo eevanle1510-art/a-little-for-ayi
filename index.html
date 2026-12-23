@@ -114,10 +114,12 @@ Amay — your husband ♡</div>
   <section class="panel" id="photos">
    <div class="panelhead"><button class="back" onclick="closePanel()">‹ Home</button><h2>Photos</h2><span>♡</span></div>
    <div class="sub">Our little memories · add your own photos below</div>
-   <div class="gallery" id="gallery">
-    <div class="tile"><span>Sunghoon<br>♡ Ayi</span></div><div class="tile"><span>Sunghoon<br>my bini</span></div><div class="tile"><span>little one<br>♡</span></div><div class="tile"><span>our baby<br>♡</span></div><div class="tile"><span>Amay<br>♡</span></div><div class="tile"><span>us, always<br>♡</span></div>
+   <div class="upload">
+  Add photos of Sunghoon, Ayi, the babies, and Amay
+  <br>
+  <input type="file" id="photoInput" accept="image/*" multiple>
    </div>
-   <div class="upload">Add photos of Sunghoon, Ayi, the babies, and Amay to make this gallery yours.<br><input type="file" id="photoUpload" accept="image/*" multiple onchange="addPhotos(event)"></div>
+   <div class="upload">Add photos.<br><input type="file" id="photoUpload" accept="image/*" multiple onchange="addPhotos(event)"></div>
   </section>
   <section class="panel" id="camera">
    <div class="panelhead"><button class="back" onclick="stopCamera();closePanel()">‹ Home</button><h2>Camera</h2><span>◉</span></div>
