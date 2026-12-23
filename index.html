@@ -11,7 +11,13 @@
 .phone{width:min(402px,100%);height:min(850px,calc(100vh - 20px));min-height:650px;border:7px solid #51525a;border-radius:48px;background:#101116;box-shadow:0 25px 80px #000b,inset 0 0 0 1px #777;overflow:hidden;position:relative}
 .screen{height:100%;position:relative;background:linear-gradient(155deg,#272532,#11131b 58%,#241c29);overflow:hidden;border-radius:40px}
 .status{height:38px;padding:11px 25px 0;display:flex;justify-content:space-between;font-size:12px;font-weight:700;position:relative;z-index:8}
-.wallpaper{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 22%,#b57c9a55,transparent 38%),radial-gradient(ellipse at 75% 70%,#6276a555,transparent 40%),linear-gradient(145deg,#302b39,#121621 60%,#34232e)}
+..wallpaper{
+position:absolute;
+inset:0;
+background:
+linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.4)),
+url("wallpaper.jpg") center/cover no-repeat;
+}
 .lock{position:absolute;inset:34px 0 0;display:flex;flex-direction:column;align-items:center;padding:50px 24px 24px;text-align:center;z-index:3}
 .date{font-size:15px;color:#e6dce6}.clock{font-size:72px;font-weight:200;letter-spacing:-4px;margin:4px 0 20px}.lock h1{font-size:22px;margin:0 0 7px}.lock p{color:#d0c8d3;font-size:13px;margin:0 0 28px}
 .pass{width:100%;max-width:250px;background:#ffffff12;border:1px solid #ffffff30;border-radius:16px;padding:13px;color:white;text-align:center;font-size:19px;letter-spacing:8px;outline:none}
